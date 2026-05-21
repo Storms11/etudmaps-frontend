@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etud'MAPS — Logement Étudiant Intelligent à Casablanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-text">Etud</span><span class="logo-accent">'</span><span class="logo-text">MAPS</span>
+      <span class="logo-pill">BETA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html"    class="nav-link active">Accueil</a>
+      <a href="schools.html"  class="nav-link">Choisir mon école</a>
+      <a href="listings.html" class="nav-link">Logements</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Connexion</a>
+      <a href="#" class="btn-primary-sm">S'inscrire</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html"    class="mob-link">Accueil</a>
+    <a href="schools.html"  class="mob-link">Choisir mon école</a>
+    <a href="listings.html" class="mob-link">Logements</a>
+    <div class="mob-divider"></div>
+    <a href="#" class="mob-link">Connexion</a>
+    <a href="#" class="btn-primary-sm" style="display:block;text-align:center;margin-top:8px;">S'inscrire</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge animate-up">
+      <span class="badge-dot"></span>
+      Casablanca · Logement Étudiant Intelligent
+    </div>
+
+    <h1 class="hero-title animate-up d1">
+      Trouve ton logement<br>
+      <span class="title-accent">proche de ton école</span>
+    </h1>
+
+    <p class="hero-subtitle animate-up d2">
+      Sélectionne ton école, vois les logements filtrés, calcul automatique<br>
+      de la distance et du temps de trajet en tramway Casa Tram.
+    </p>
+
+    <!-- Widget de recherche -->
+    <div class="search-widget animate-up d3">
+      <div class="search-inner">
+        <div class="search-field">
+          <svg class="s-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10H2M16 2l-4 4-4-4M8 22l4-4 4 4"/></svg>
+          <select id="heroSchoolSelect" class="s-select">
+            <option value="" disabled selected>🎓 Sélectionne ton école…</option>
+          </select>
+        </div>
+        <div class="s-divider"></div>
+        <div class="search-field">
+          <svg class="s-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <select id="heroBudgetSelect" class="s-select">
+            <option value="">Budget mensuel (tous)</option>
+            <option value="0-1500">Moins de 1 500 MAD</option>
+            <option value="1500-2500">1 500 – 2 500 MAD</option>
+            <option value="2500-4000">2 500 – 4 000 MAD</option>
+            <option value="4000-99999">4 000+ MAD</option>
+          </select>
+        </div>
+        <button class="search-btn" id="heroSearchBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Rechercher
+        </button>
+      </div>
+      <p class="search-hint">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Logements vérifiés · Paiement sécurisé · Zéro arnaque
+      </p>
+    </div>
+
+    <!-- Statistiques dynamiques -->
+    <div class="hero-stats animate-up d4" id="heroStats">
+      <div class="stat-item">
+        <span class="stat-num" id="statListings">—</span>
+        <span class="stat-label">Logements disponibles</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="statSchools">—</span>
+        <span class="stat-label">Écoles partenaires</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="statStations">—</span>
+        <span class="stat-label">Stations tramway</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Zéro arnaque</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ COMMENT ÇA MARCHE ══════════════════ -->
+<section class="how-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Simple & Rapide</div>
+      <h2 class="section-title">Comment ça marche</h2>
+      <p class="section-sub">En 4 étapes, trouve et réserve ton logement depuis chez toi.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 class="step-title">Choisis ton école</h3>
+        <p class="step-desc">Sélectionne ton établissement. Le système filtre automatiquement les logements dans un rayon adapté.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="step-title">Explore les logements</h3>
+        <p class="step-desc">Photos, prix, distance à l'école, station tramway la plus proche et temps de trajet — tout affiché.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3 class="step-title">Réserve en ligne</h3>
+        <p class="step-desc">Choisis tes dates, confirme ta chambre et paye en ligne de façon sécurisée. Aucun déplacement nécessaire.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+        </div>
+        <h3 class="step-title">Reçois tes documents</h3>
+        <p class="step-desc">Attestation officielle, reçu de paiement et contrat générés automatiquement en PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ ÉCOLES DYNAMIQUES ══════════════════ -->
+<section class="schools-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Partenaires</div>
+      <h2 class="section-title">Choisis ton école</h2>
+      <p class="section-sub">Sélectionne ton établissement pour voir instantanément les logements les plus proches.</p>
+    </div>
+
+    <!-- Skeleton loader -->
+    <div class="schools-grid" id="schoolsGrid">
+      <div class="school-chip skeleton"></div>
+      <div class="school-chip skeleton"></div>
+      <div class="school-chip skeleton"></div>
+      <div class="school-chip skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ LOGEMENTS VEDETTES ══════════════════ -->
+<section class="listings-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Sélection</div>
+      <h2 class="section-title">Logements disponibles</h2>
+      <p class="section-sub">Choisissez d'abord votre école pour voir les distances calculées automatiquement.</p>
+    </div>
+
+    <div class="listings-grid" id="featuredGrid">
+      <!-- Skeletons -->
+      <div class="listing-card skeleton-card"><div class="lc-img-skel"></div><div class="lc-body-skel"></div></div>
+      <div class="listing-card skeleton-card"><div class="lc-img-skel"></div><div class="lc-body-skel"></div></div>
+      <div class="listing-card skeleton-card"><div class="lc-img-skel"></div><div class="lc-body-skel"></div></div>
+    </div>
+
+    <div class="listings-cta">
+      <a href="listings.html" class="btn-outline-lg" id="seeAllBtn">
+        Voir tous les logements
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TRUST ══════════════════ -->
+<section class="trust-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Pourquoi Etud'MAPS</div>
+      <h2 class="section-title">Conçu pour les étudiants<br>qui arrivent à Casablanca</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="tc-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3>Logements vérifiés</h3>
+        <p>Chaque logement est inspecté physiquement. Photos réelles garanties, zéro faux annonce.</p>
+      </div>
+      <div class="trust-card">
+        <div class="tc-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Calcul transport précis</h3>
+        <p>Algorithme Haversine + réseau Casa Tram pour des distances et temps de trajet réels.</p>
+      </div>
+      <div class="trust-card">
+        <div class="tc-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Paiement sécurisé</h3>
+        <p>Via CMI Maroc. Remboursement garanti si annulation sous 48h. Contrat standardisé.</p>
+      </div>
+      <div class="trust-card">
+        <div class="tc-icon coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h3>Documents instantanés</h3>
+        <p>Attestation officielle, contrat et reçu générés en PDF dès la confirmation.</p>
+      </div>
+      <div class="trust-card">
+        <div class="tc-icon purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Support 7j/7</h3>
+        <p>Équipe disponible en français, arabe et anglais avant et après ton arrivée.</p>
+      </div>
+      <div class="trust-card">
+        <div class="tc-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+        <h3>Zéro arnaque</h3>
+        <p>Propriétaires vérifiés, identité confirmée. Notre garantie protège chaque étudiant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<section class="cta-section">
+  <div class="section-inner">
+    <div class="cta-card">
+      <div class="cta-orb cta-orb-1"></div>
+      <div class="cta-orb cta-orb-2"></div>
+      <div class="cta-content">
+        <h2 class="cta-title">Prêt à trouver ton logement ?</h2>
+        <p class="cta-sub">Rejoins les étudiants qui ont trouvé leur logement via Etud'MAPS à Casablanca.</p>
+        <div class="cta-actions">
+          <a href="schools.html" class="btn-primary-lg">
+            Choisir mon école
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="listings.html" class="btn-ghost-lg">Voir tous les logements</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;">
+          <span class="logo-text">Etud</span><span class="logo-accent">'</span><span class="logo-text">MAPS</span>
+        </div>
+        <p class="footer-tagline">La plateforme de logement étudiant intelligent à Casablanca.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Plateforme</h4>
+        <a href="schools.html">Choisir mon école</a>
+        <a href="listings.html">Voir les logements</a>
+      </div>
+      <div class="footer-col">
+        <h4>Compte</h4>
+        <a href="#">S'inscrire</a>
+        <a href="#">Connexion</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Contact</a>
+        <a href="#">CGU</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Etud'MAPS · Casablanca, Maroc</p>
+      <p>Fait avec ❤️ pour les étudiants du Maroc</p>
+    </div>
+  </div>
+</footer>
+
+<script src="api.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
